@@ -12,32 +12,70 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    
+    <!-- Top Announcement Bar -->
     <div class="top-bar">
         <div class="container top-bar-content">
             <div class="top-contact-item"><i class="fa-solid fa-location-dot"></i> 134 Uxbridge Rd, London W12 8AA</div>
-            <div class="top-contact-item"><i class="fa-solid fa-clock"></i> Open 7 Days: 9:00 AM – 10:00 PM</div>
-            <div class="top-contact-item"><i class="fa-brands fa-whatsapp" style="color: #25d366;"></i> WhatsApp: <a href="https://wa.me/4407300660016" target="_blank">020 8743 9142</a></div>
+            <div class="top-contact-item"><i class="fa-solid fa-clock"></i> Open 7 Days: 10:00 AM – 10:00 PM</div>
+            <div class="top-contact-item"><i class="fa-brands fa-whatsapp" style="color: #25d366;"></i> WhatsApp: <a href="https://wa.me/447300660016" target="_blank">07300660016</a></div>
             <div class="top-contact-item"><i class="fa-solid fa-envelope" style="color: #60a5fa;"></i> Email: <a href="mailto:miawandghani@gmail.com">miawandghani@gmail.com</a></div>
         </div>
     </div>
+
+    <!-- Navigation Bar -->
     <nav class="navbar">
         <div class="container nav-container">
             <a href="index.html" class="logo">
                 <span class="logo-main">IT PLANET</span>
                 <span class="logo-sub">TECH SPECIALIST & VAPE HUB</span>
             </a>
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="screen-repair.html">Phone Repairs</a></li>
-                <li><a href="laptopscreen.html">Laptop Repairs</a></li>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="">Home</a></li>
+
+                <!-- Phone Repairs Dropdown -->
+                <li class="dropdown">
+                    <a href="screen-repair.html" class="dropdown-trigger ">Phone Repairs <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="screen-repair.html"><i class="fa-solid fa-mobile-screen"></i> Screen Repair</a></li>
+                        <li><a href="battery-replacement.html"><i class="fa-solid fa-battery-three-quarters"></i> Power and Battery</a></li>
+                        <li><a href="charging-port.html"><i class="fa-solid fa-plug-circle-bolt"></i> Charging Port Fix</a></li>
+                        <li><a href="water-damage.html"><i class="fa-solid fa-droplet"></i> Water Damage Repair</a></li>
+                        <li><a href="phone-unlocking.html"><i class="fa-solid fa-unlock-keyhole"></i> Network Phone Unlocking</a></li>
+                        <li><a href="catalogue.html"><i class="fa-solid fa-mobile"></i> Pre-Owned Phones In Store</a></li>
+                    </ul>
+                </li>
+
+                <!-- Laptop Repairs Dropdown -->
+                <li class="dropdown">
+                    <a href="laptopscreen.html" class="dropdown-trigger ">Laptop Repairs <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="laptopscreen.html"><i class="fa-solid fa-laptop-code"></i> Laptop Screen Repair</a></li>
+                        <li><a href="powercharging.html"><i class="fa-solid fa-bolt"></i> Power & Battery</a></li>
+                        <li><a href="ramstorage.html"><i class="fa-solid fa-memory"></i> SSD & RAM Upgrades</a></li>
+                        <li><a href="slowperformance.html"><i class="fa-solid fa-gauge-high"></i> Performance Tuneups</a></li>
+                        <li><a href="virusmalware.html"><i class="fa-solid fa-bug-slash"></i> Virus & Malware Removal</a></li>
+                        <li><a href="datarecovery.html"><i class="fa-solid fa-database"></i> Data Recovery</a></li>
+                        <li><a href="keyboardports.html"><i class="fa-solid fa-keyboard"></i> Keyboard & Ports Repair</a></li>
+                        <li><a href="liquidspill.html"><i class="fa-solid fa-shield-virus"></i> Liquid Spill Recovery</a></li>
+                        <li><a href="laptoptablet.html"><i class="fa-solid fa-tablet-screen-button"></i> Tablet & General Repairs</a></li>
+                    </ul>
+                </li>
+
                 <li><a href="call-out-services.html" class="active">Call-Out Repairs</a></li>
-                <li><a href="trade-in.html">Trade-In & Cash</a></li>
-                <li><a href="b2b-corporate.html">B2B Corporate</a></li>
-                <li><a href="catalogue.html">Product Catalogue</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li><a href="trade-in.html" class="">Trade-In & Cash</a></li>
+                <li><a href="b2b-corporate.html" class="">B2B Corporate</a></li>
+                <li><a href="catalogue.html" class="">Product Catalogue</a></li>
+                <li><a href="contact.html" class="">Contact</a></li>
             </ul>
+            <div class="nav-ctas">
+                <a href="tel:02087439142" class="nav-cta-btn"><i class="fa-solid fa-phone"></i> Call Shop</a>
+                <a href="https://wa.me/447300660016" target="_blank" class="nav-whatsapp-btn"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
         </div>
     </nav>
+
 
     <!-- Subpage Hero -->
     <section class="subpage-hero">
@@ -71,46 +109,46 @@
         <div class="brand-marquee-container">
             <div class="brand-marquee-track">
                 <!-- Set 1 -->
-                <div class="brand-logo-card"><img src="assets/apple-logo.jpg" alt="Apple" class="brand-logo-img"></div>
-                <div class="brand-logo-card"><img src="assets/samsung-logo.jpg" alt="Samsung" class="brand-logo-img"></div>
-                <div class="brand-logo-card"><img src="assets/dell-logo.webp" alt="Dell" class="brand-logo-img"></div>
-                <div class="brand-logo-card"><img src="assets/hp-logo.png" alt="HP" class="brand-logo-img"></div>
-                <div class="brand-logo-card"><img src="assets/asus-logo.png" alt="Asus" class="brand-logo-img"></div>
+                <div class="brand-logo-card"><img src="assets/apple-logo.jpg" alt="Apple" class="brand-logo-img" loading="lazy"></div>
+                <div class="brand-logo-card"><img src="assets/samsung-logo.jpg" alt="Samsung" class="brand-logo-img" loading="lazy"></div>
+                <div class="brand-logo-card"><img src="assets/dell-logo.webp" alt="Dell" class="brand-logo-img" loading="lazy"></div>
+                <div class="brand-logo-card"><img src="assets/hp-logo.png" alt="HP" class="brand-logo-img" loading="lazy"></div>
+                <div class="brand-logo-card"><img src="assets/asus-logo.png" alt="Asus" class="brand-logo-img" loading="lazy"></div>
 
                 <!-- Set 2 -->
-                <div class="brand-logo-card"><img src="assets/apple-logo.jpg" alt="Apple" class="brand-logo-img"></div>
-                <div class="brand-logo-card"><img src="assets/samsung-logo.jpg" alt="Samsung" class="brand-logo-img"></div>
-                <div class="brand-logo-card"><img src="assets/dell-logo.webp" alt="Dell" class="brand-logo-img"></div>
-                <div class="brand-logo-card"><img src="assets/hp-logo.png" alt="HP" class="brand-logo-img"></div>
-                <div class="brand-logo-card"><img src="assets/asus-logo.png" alt="Asus" class="brand-logo-img"></div>
+                <div class="brand-logo-card"><img src="assets/apple-logo.jpg" alt="Apple" class="brand-logo-img" loading="lazy"></div>
+                <div class="brand-logo-card"><img src="assets/samsung-logo.jpg" alt="Samsung" class="brand-logo-img" loading="lazy"></div>
+                <div class="brand-logo-card"><img src="assets/dell-logo.webp" alt="Dell" class="brand-logo-img" loading="lazy"></div>
+                <div class="brand-logo-card"><img src="assets/hp-logo.png" alt="HP" class="brand-logo-img" loading="lazy"></div>
+                <div class="brand-logo-card"><img src="assets/asus-logo.png" alt="Asus" class="brand-logo-img" loading="lazy"></div>
 
                 <!-- Set 3 -->
-                <div class="brand-logo-card"><img src="assets/apple-logo.jpg" alt="Apple" class="brand-logo-img"></div>
-                <div class="brand-logo-card"><img src="assets/samsung-logo.jpg" alt="Samsung" class="brand-logo-img"></div>
-                <div class="brand-logo-card"><img src="assets/dell-logo.webp" alt="Dell" class="brand-logo-img"></div>
-                <div class="brand-logo-card"><img src="assets/hp-logo.png" alt="HP" class="brand-logo-img"></div>
-                <div class="brand-logo-card"><img src="assets/asus-logo.png" alt="Asus" class="brand-logo-img"></div>
+                <div class="brand-logo-card"><img src="assets/apple-logo.jpg" alt="Apple" class="brand-logo-img" loading="lazy"></div>
+                <div class="brand-logo-card"><img src="assets/samsung-logo.jpg" alt="Samsung" class="brand-logo-img" loading="lazy"></div>
+                <div class="brand-logo-card"><img src="assets/dell-logo.webp" alt="Dell" class="brand-logo-img" loading="lazy"></div>
+                <div class="brand-logo-card"><img src="assets/hp-logo.png" alt="HP" class="brand-logo-img" loading="lazy"></div>
+                <div class="brand-logo-card"><img src="assets/asus-logo.png" alt="Asus" class="brand-logo-img" loading="lazy"></div>
 
                 <!-- Set 4 -->
-                <div class="brand-logo-card"><img src="assets/apple-logo.jpg" alt="Apple" class="brand-logo-img"></div>
-                <div class="brand-logo-card"><img src="assets/samsung-logo.jpg" alt="Samsung" class="brand-logo-img"></div>
-                <div class="brand-logo-card"><img src="assets/dell-logo.webp" alt="Dell" class="brand-logo-img"></div>
-                <div class="brand-logo-card"><img src="assets/hp-logo.png" alt="HP" class="brand-logo-img"></div>
-                <div class="brand-logo-card"><img src="assets/asus-logo.png" alt="Asus" class="brand-logo-img"></div>
+                <div class="brand-logo-card"><img src="assets/apple-logo.jpg" alt="Apple" class="brand-logo-img" loading="lazy"></div>
+                <div class="brand-logo-card"><img src="assets/samsung-logo.jpg" alt="Samsung" class="brand-logo-img" loading="lazy"></div>
+                <div class="brand-logo-card"><img src="assets/dell-logo.webp" alt="Dell" class="brand-logo-img" loading="lazy"></div>
+                <div class="brand-logo-card"><img src="assets/hp-logo.png" alt="HP" class="brand-logo-img" loading="lazy"></div>
+                <div class="brand-logo-card"><img src="assets/asus-logo.png" alt="Asus" class="brand-logo-img" loading="lazy"></div>
 
                 <!-- Set 5 -->
-                <div class="brand-logo-card"><img src="assets/apple-logo.jpg" alt="Apple" class="brand-logo-img"></div>
-                <div class="brand-logo-card"><img src="assets/samsung-logo.jpg" alt="Samsung" class="brand-logo-img"></div>
-                <div class="brand-logo-card"><img src="assets/dell-logo.webp" alt="Dell" class="brand-logo-img"></div>
-                <div class="brand-logo-card"><img src="assets/hp-logo.png" alt="HP" class="brand-logo-img"></div>
-                <div class="brand-logo-card"><img src="assets/asus-logo.png" alt="Asus" class="brand-logo-img"></div>
+                <div class="brand-logo-card"><img src="assets/apple-logo.jpg" alt="Apple" class="brand-logo-img" loading="lazy"></div>
+                <div class="brand-logo-card"><img src="assets/samsung-logo.jpg" alt="Samsung" class="brand-logo-img" loading="lazy"></div>
+                <div class="brand-logo-card"><img src="assets/dell-logo.webp" alt="Dell" class="brand-logo-img" loading="lazy"></div>
+                <div class="brand-logo-card"><img src="assets/hp-logo.png" alt="HP" class="brand-logo-img" loading="lazy"></div>
+                <div class="brand-logo-card"><img src="assets/asus-logo.png" alt="Asus" class="brand-logo-img" loading="lazy"></div>
 
                 <!-- Set 6 -->
-                <div class="brand-logo-card"><img src="assets/apple-logo.jpg" alt="Apple" class="brand-logo-img"></div>
-                <div class="brand-logo-card"><img src="assets/samsung-logo.jpg" alt="Samsung" class="brand-logo-img"></div>
-                <div class="brand-logo-card"><img src="assets/dell-logo.webp" alt="Dell" class="brand-logo-img"></div>
-                <div class="brand-logo-card"><img src="assets/hp-logo.png" alt="HP" class="brand-logo-img"></div>
-                <div class="brand-logo-card"><img src="assets/asus-logo.png" alt="Asus" class="brand-logo-img"></div>
+                <div class="brand-logo-card"><img src="assets/apple-logo.jpg" alt="Apple" class="brand-logo-img" loading="lazy"></div>
+                <div class="brand-logo-card"><img src="assets/samsung-logo.jpg" alt="Samsung" class="brand-logo-img" loading="lazy"></div>
+                <div class="brand-logo-card"><img src="assets/dell-logo.webp" alt="Dell" class="brand-logo-img" loading="lazy"></div>
+                <div class="brand-logo-card"><img src="assets/hp-logo.png" alt="HP" class="brand-logo-img" loading="lazy"></div>
+                <div class="brand-logo-card"><img src="assets/asus-logo.png" alt="Asus" class="brand-logo-img" loading="lazy"></div>
             </div>
         </div>
     </section>
