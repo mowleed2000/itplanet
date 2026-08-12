@@ -8,207 +8,34 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
+    <link rel="preload" href="style.css?v=20260812_v4" as="style">
+    <link rel="stylesheet" href="style.css?v=20260812_v4">
     <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- CSS Stylesheet -->
-    <link rel="stylesheet" href="style.css">
-    <style>
-        .strategy-header {
-            background: linear-gradient(135deg, #1e1b4b 0%, #31102f 100%);
-            color: #ffffff;
-            padding: 80px 0 60px 0;
-            text-align: center;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
-        .strategy-header h1 {
-            font-size: 2.8rem;
-            font-weight: 800;
-            margin-bottom: 15px;
-            letter-spacing: -0.03em;
-        }
-        .strategy-header p {
-            font-size: 1.15rem;
-            max-width: 700px;
-            margin: 0 auto;
-            color: rgba(255,255,255,0.7);
-        }
-        .strategy-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 40px;
-            padding: 60px 0;
-        }
-        .strategy-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex;
-            flex-direction: column;
-        }
-        .strategy-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(230, 21, 123, 0.08);
-            border-color: rgba(230, 21, 123, 0.2);
-        }
-        .post-image-container {
-            width: 100%;
-            height: 350px;
-            background: #f1f5f9;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-bottom: 1px solid #e2e8f0;
-        }
-        .post-image-container img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: cover;
-            transition: transform 0.3s ease;
-        }
-        .strategy-card:hover .post-image-container img {
-            transform: scale(1.03);
-        }
-        .strategy-tag {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            background: rgba(20, 20, 20, 0.85);
-            backdrop-filter: blur(10px);
-            color: #ffffff;
-            padding: 6px 14px;
-            border-radius: 30px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-        .card-content {
-            padding: 30px;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-        .strategy-name {
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: #1e293b;
-            margin-bottom: 10px;
-        }
-        .goal-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(230, 21, 123, 0.06);
-            color: #E6157B;
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 20px;
-            width: fit-content;
-        }
-        .section-label {
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: #94a3b8;
-            margin-bottom: 8px;
-        }
-        .caption-box {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 16px;
-            font-size: 0.95rem;
-            color: #334155;
-            line-height: 1.6;
-            margin-bottom: 20px;
-            position: relative;
-            min-height: 100px;
-        }
-        .hashtags-box {
-            font-size: 0.9rem;
-            color: #6366f1;
-            font-weight: 600;
-            margin-bottom: 25px;
-            line-height: 1.5;
-        }
-        .card-footer {
-            margin-top: auto;
-            display: flex;
-            gap: 12px;
-        }
-        .btn-copy {
-            flex: 1;
-            background: #f1f5f9;
-            color: #334155;
-            border: 1px solid #cbd5e1;
-            padding: 12px 18px;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-        .btn-copy:hover {
-            background: #e2e8f0;
-            color: #1e293b;
-        }
-        .btn-copy.success {
-            background: #10b981;
-            color: #ffffff;
-            border-color: #10b981;
-        }
-        /* Toast notification */
-        .toast {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: #1e293b;
-            color: #ffffff;
-            padding: 12px 24px;
-            border-radius: 10px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 500;
-            transform: translateY(100px);
-            opacity: 0;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            z-index: 1000;
-        }
-        .toast.show {
-            transform: translateY(0);
-            opacity: 1;
-        }
-    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript><!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css?v=20260812_v4">
+    
+
+    
+
+
+    
+
 </head>
 <body>
 
     <!-- Sticky Navigation Bar -->
     
     <!-- Top Announcement Bar -->
-    
+
     <!-- Top Announcement Bar -->
     <div class="top-bar">
         <div class="container top-bar-content">
             <div class="top-contact-item"><i class="fa-solid fa-location-dot"></i> 134 Uxbridge Rd, London W12 8AA</div>
-            <div class="top-contact-item"><i class="fa-solid fa-clock"></i> Open 7 Days: 10:00 AM – 10:00 PM</div>
             <div class="top-contact-item"><i class="fa-brands fa-whatsapp" style="color: #25d366;"></i> WhatsApp: <a href="https://wa.me/447300660016" target="_blank">07300660016</a></div>
-            <div class="top-contact-item"><i class="fa-solid fa-envelope" style="color: #60a5fa;"></i> Email: <a href="mailto:miawandghani@gmail.com">miawandghani@gmail.com</a></div>
+            <div class="top-contact-item"><i class="fa-solid fa-envelope" style="color: #10b981;"></i> Email: <a href="mailto:miawandghani@gmail.com">miawandghani@gmail.com</a></div>
         </div>
     </div>
 
@@ -220,50 +47,46 @@
                 <span class="logo-sub">TECH SPECIALIST & VAPE HUB</span>
             </a>
             <ul class="nav-links" id="navLinks">
-                <li><a href="index.html" class="">Home</a></li>
-
-                <!-- Phone Repairs Dropdown -->
+                <li><a href="index.html">Home</a></li>
                 <li class="dropdown">
-                    <a href="screen-repair.html" class="dropdown-trigger ">Phone Repairs <i class="fa-solid fa-chevron-down"></i></a>
+                    <a href="screen-repair.html" class="dropdown-trigger">Phone Repairs <i class="fa-solid fa-chevron-down"></i></a>
                     <ul class="dropdown-menu">
                         <li><a href="screen-repair.html"><i class="fa-solid fa-mobile-screen"></i> Screen Repair</a></li>
-                        <li><a href="battery-replacement.html"><i class="fa-solid fa-battery-three-quarters"></i> Power and Battery</a></li>
+                        <li><a href="battery-replacement.html"><i class="fa-solid fa-battery-three-quarters"></i> Power & Battery</a></li>
                         <li><a href="charging-port.html"><i class="fa-solid fa-plug-circle-bolt"></i> Charging Port Fix</a></li>
                         <li><a href="water-damage.html"><i class="fa-solid fa-droplet"></i> Water Damage Repair</a></li>
-                        <li><a href="phone-unlocking.html"><i class="fa-solid fa-unlock-keyhole"></i> Network Phone Unlocking</a></li>
-                        <li><a href="catalogue.html"><i class="fa-solid fa-mobile"></i> Pre-Owned Phones In Store</a></li>
+                        <li><a href="phone-unlocking.html"><i class="fa-solid fa-unlock-keyhole"></i> Phone Unlocking</a></li>
                     </ul>
                 </li>
-
-                <!-- Laptop Repairs Dropdown -->
                 <li class="dropdown">
-                    <a href="laptopscreen.html" class="dropdown-trigger ">Laptop Repairs <i class="fa-solid fa-chevron-down"></i></a>
+                    <a href="laptopscreen.html" class="dropdown-trigger">Laptop Repairs <i class="fa-solid fa-chevron-down"></i></a>
                     <ul class="dropdown-menu">
                         <li><a href="laptopscreen.html"><i class="fa-solid fa-laptop-code"></i> Laptop Screen Repair</a></li>
-                        <li><a href="powercharging.html"><i class="fa-solid fa-bolt"></i> Power & Battery</a></li>
-                        <li><a href="ramstorage.html"><i class="fa-solid fa-memory"></i> SSD & RAM Upgrades</a></li>
-                        <li><a href="slowperformance.html"><i class="fa-solid fa-gauge-high"></i> Performance Tuneups</a></li>
-                        <li><a href="virusmalware.html"><i class="fa-solid fa-bug-slash"></i> Virus & Malware Removal</a></li>
+                        <li><a href="keyboardports.html"><i class="fa-solid fa-keyboard"></i> Keyboard & Ports</a></li>
+                        <li><a href="ramstorage.html"><i class="fa-solid fa-memory"></i> RAM & SSD Upgrade</a></li>
                         <li><a href="datarecovery.html"><i class="fa-solid fa-database"></i> Data Recovery</a></li>
-                        <li><a href="keyboardports.html"><i class="fa-solid fa-keyboard"></i> Keyboard & Ports Repair</a></li>
-                        <li><a href="liquidspill.html"><i class="fa-solid fa-shield-virus"></i> Liquid Spill Recovery</a></li>
-                        <li><a href="laptoptablet.html"><i class="fa-solid fa-tablet-screen-button"></i> Tablet & General Repairs</a></li>
+                        <li><a href="liquidspill.html"><i class="fa-solid fa-droplet"></i> Liquid Spill Repair</a></li>
+                        <li><a href="virusmalware.html"><i class="fa-solid fa-bug-slash"></i> Virus Removal</a></li>
+                        <li><a href="powercharging.html"><i class="fa-solid fa-bolt"></i> Power & Battery Repair</a></li>
+                        <li><a href="slowperformance.html"><i class="fa-solid fa-gauge-high"></i> Performance Tuneups</a></li>
                     </ul>
                 </li>
-
-                <li><a href="call-out-services.html" class="">Call-Out Repairs</a></li>
-                <li><a href="trade-in.html" class="">Trade-In & Cash</a></li>
-                <li><a href="b2b-corporate.html" class="">B2B Corporate</a></li>
-                <li><a href="catalogue.html" class="">Product Catalogue</a></li>
-                <li><a href="contact.html" class="">Contact</a></li>
+                <li><a href="trade-in.html">Trade-In & Cash</a></li>
+                <li><a href="call-out-services.html">Call-Out Repairs</a></li>
+                <li><a href="b2b-corporate.html">B2B Corporate</a></li>
+                <li><a href="catalogue.html">Product Catalogue</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
             </ul>
             <div class="nav-ctas">
-                <a href="tel:02087439142" class="nav-cta-btn"><i class="fa-solid fa-phone"></i> Call Shop</a>
-                <a href="https://wa.me/447300660016" target="_blank" class="nav-whatsapp-btn"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                <a href="tel:02087439142" class="nav-cta-btn" style="background: #059669; color: #ffffff; padding: 8px 16px; border-radius: 99px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;"><i class="fa-solid fa-phone"></i> Call Shop</a>
+                <a href="https://wa.me/447300660016" target="_blank" class="nav-whatsapp-btn" style="background: #25d366; color: #ffffff; padding: 8px 16px; border-radius: 99px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
             </div>
             <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
         </div>
     </nav>
+
+    
+    
 
     
 
@@ -472,6 +295,6 @@
             }, 2500);
         }
     </script>
-
+    <script src="nav.js" defer></script>
 </body>
 </html>
