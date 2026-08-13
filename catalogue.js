@@ -27,6 +27,40 @@
         return html;
     }
 
+    function hydrateCatalogueImages() {
+        var images = document.querySelectorAll('#catalogueGrid img[data-src]');
+        if (!images.length) return;
+
+        function loadImg(img) {
+            var src = img.getAttribute('data-src');
+            if (!src || img.getAttribute('src') === src) return;
+            img.setAttribute('src', src);
+            img.removeAttribute('data-src');
+        }
+
+        if (!('IntersectionObserver' in window)) {
+            images.forEach(loadImg);
+            return;
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                loadImg(entry.target);
+                observer.unobserve(entry.target);
+            });
+        }, { rootMargin: '200px 0px', threshold: 0.01 });
+
+        images.forEach(function (img) {
+            // Only observe visible cards; hidden filtered cards wait until shown
+            var card = img.closest('.catalogue-card');
+            if (card && card.style.display === 'none') return;
+            observer.observe(img);
+        });
+
+        window.__catalogueImageObserver = observer;
+    }
+
     function renderCatalogue() {
         var grid = document.getElementById('catalogueGrid');
         if (!grid || typeof productsData === 'undefined') return;
@@ -42,7 +76,7 @@
             card.innerHTML =
                 '<div class="catalogue-card-image">' +
                     '<span class="category-tag-badge">' + product.category + '</span>' +
-                    '<img src="' + encodeImagePath(product.image) + '" alt="' + product.name.replace(/"/g, '&quot;') + '" loading="lazy" decoding="async">' +
+                    '<img data-src="' + encodeImagePath(product.image) + '" alt="' + product.name.replace(/"/g, '&quot;') + '" loading="lazy" decoding="async">' +
                 '</div>' +
                 '<div class="catalogue-card-content">' +
                     '<h3>' + product.name + '</h3>' +
@@ -56,6 +90,7 @@
 
         grid.innerHTML = '';
         grid.appendChild(fragment);
+        hydrateCatalogueImages();
     }
 
     function selectCategory(cat, el) {
@@ -79,6 +114,7 @@
             var nameMatch = (card.getAttribute('data-name') || '').includes(query);
             card.style.display = catMatch && nameMatch ? 'flex' : 'none';
         });
+        hydrateCatalogueImages();
     }
 
     function openFlavorModal(index) {
