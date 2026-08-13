@@ -943,9 +943,27 @@ body {
     }
 }
 
-/* Homepage repairs grid – equal-height cards */
-#tech-services .services-grid {
+/* Homepage repairs grid – equal-height cards in even 3×2 rows */
+#tech-services .services-grid,
+#tech-services .tech-services-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 24px !important;
     align-items: stretch;
+}
+
+@media (max-width: 992px) {
+    #tech-services .services-grid,
+    #tech-services .tech-services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 640px) {
+    #tech-services .services-grid,
+    #tech-services .tech-services-grid {
+        grid-template-columns: 1fr !important;
+    }
 }
 
 #tech-services .service-card {
@@ -1071,14 +1089,21 @@ body {
 
 .brand-marquee-track {
     display: flex !important;
-    gap: 24px !important;
     width: max-content !important;
     will-change: transform;
-    animation: marqueeScroll 28s linear infinite !important;
+    animation: marqueeScroll 45s linear infinite !important;
 }
 
 .brand-marquee-track:hover {
     animation-play-state: paused !important;
+}
+
+.brand-marquee-group {
+    display: flex !important;
+    flex-shrink: 0 !important;
+    align-items: center !important;
+    gap: 24px !important;
+    padding-right: 24px !important; /* keeps the loop junction seamless with gap */
 }
 
 @keyframes marqueeScroll {

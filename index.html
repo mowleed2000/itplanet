@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
-    <link rel="preload" href="style.css?v=20260813_perf3" as="style">
-    <link rel="stylesheet" href="style.css?v=20260813_perf3">
+    <link rel="preload" href="style.css?v=20260813_perf4" as="style">
+    <link rel="stylesheet" href="style.css?v=20260813_perf4">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     
@@ -157,18 +157,50 @@
 
         <div class="brand-marquee-container">
             <div class="brand-marquee-track">
-                <!-- Set 1 -->
-                <div class="brand-logo-card"><img src="assets/apple-logo.jpg" alt="Apple" class="brand-logo-img" decoding="async"></div>
-                <div class="brand-logo-card"><img src="assets/samsung-logo.jpg" alt="Samsung" class="brand-logo-img" decoding="async"></div>
-                <div class="brand-logo-card"><img src="assets/dell-logo.webp" alt="Dell" class="brand-logo-img" decoding="async"></div>
-                <div class="brand-logo-card"><img src="assets/hp-logo.png" alt="HP" class="brand-logo-img" decoding="async"></div>
-                <div class="brand-logo-card"><img src="assets/asus-logo.png" alt="Asus" class="brand-logo-img" decoding="async"></div>
-                <!-- Set 2 — exact duplicate; CSS scrolls by 50% for a seamless loop -->
-                <div class="brand-logo-card"><img src="assets/apple-logo.jpg" alt="" class="brand-logo-img" decoding="async" aria-hidden="true"></div>
-                <div class="brand-logo-card"><img src="assets/samsung-logo.jpg" alt="" class="brand-logo-img" decoding="async" aria-hidden="true"></div>
-                <div class="brand-logo-card"><img src="assets/dell-logo.webp" alt="" class="brand-logo-img" decoding="async" aria-hidden="true"></div>
-                <div class="brand-logo-card"><img src="assets/hp-logo.png" alt="" class="brand-logo-img" decoding="async" aria-hidden="true"></div>
-                <div class="brand-logo-card"><img src="assets/asus-logo.png" alt="" class="brand-logo-img" decoding="async" aria-hidden="true"></div>
+                <div class="brand-marquee-group">
+                    <div class="brand-logo-card"><img src="assets/apple-logo.jpg" alt="Apple" class="brand-logo-img" decoding="async"></div>
+                    <div class="brand-logo-card"><img src="assets/samsung-logo.jpg" alt="Samsung" class="brand-logo-img" decoding="async"></div>
+                    <div class="brand-logo-card"><img src="assets/dell-logo.webp" alt="Dell" class="brand-logo-img" decoding="async"></div>
+                    <div class="brand-logo-card"><img src="assets/hp-logo.png" alt="HP" class="brand-logo-img" decoding="async"></div>
+                    <div class="brand-logo-card"><img src="assets/asus-logo.png" alt="Asus" class="brand-logo-img" decoding="async"></div>
+                    <div class="brand-logo-card"><img src="assets/apple-logo.jpg" alt="" class="brand-logo-img" decoding="async" aria-hidden="true"></div>
+                    <div class="brand-logo-card"><img src="assets/samsung-logo.jpg" alt="" class="brand-logo-img" decoding="async" aria-hidden="true"></div>
+                    <div class="brand-logo-card"><img src="assets/dell-logo.webp" alt="" class="brand-logo-img" decoding="async" aria-hidden="true"></div>
+                    <div class="brand-logo-card"><img src="assets/hp-logo.png" alt="" class="brand-logo-img" decoding="async" aria-hidden="true"></div>
+                    <div class="brand-logo-card"><img src="assets/asus-logo.png" alt="" class="brand-logo-img" decoding="async" aria-hidden="true"></div>
+                    <div class="brand-logo-card"><img src="assets/apple-logo.jpg" alt="" class="brand-logo-img" decoding="async" aria-hidden="true"></div>
+                    <div class="brand-logo-card"><img src="assets/samsung-logo.jpg" alt="" class="brand-logo-img" decoding="async" aria-hidden="true"></div>
+                    <div class="brand-logo-card"><img src="assets/dell-logo.webp" alt="" class="brand-logo-img" decoding="async" aria-hidden="true"></div>
+                    <div class="brand-logo-card"><img src="assets/hp-logo.png" alt="" class="brand-logo-img" decoding="async" aria-hidden="true"></div>
+                    <div class="brand-logo-card"><img src="assets/asus-logo.png" alt="" class="brand-logo-img" decoding="async" aria-hidden="true"></div>
+                    <div class="brand-logo-card"><img src="assets/apple-logo.jpg" alt="" class="brand-logo-img" decoding="async" aria-hidden="true"></div>
+                    <div class="brand-logo-card"><img src="assets/samsung-logo.jpg" alt="" class="brand-logo-img" decoding="async" aria-hidden="true"></div>
+                    <div class="brand-logo-card"><img src="assets/dell-logo.webp" alt="" class="brand-logo-img" decoding="async" aria-hidden="true"></div>
+                    <div class="brand-logo-card"><img src="assets/hp-logo.png" alt="" class="brand-logo-img" decoding="async" aria-hidden="true"></div>
+                    <div class="brand-logo-card"><img src="assets/asus-logo.png" alt="" class="brand-logo-img" decoding="async" aria-hidden="true"></div>
+                </div>
+                <div class="brand-marquee-group" aria-hidden="true">
+                    <div class="brand-logo-card"><img src="assets/apple-logo.jpg" alt="" class="brand-logo-img" decoding="async"></div>
+                    <div class="brand-logo-card"><img src="assets/samsung-logo.jpg" alt="" class="brand-logo-img" decoding="async"></div>
+                    <div class="brand-logo-card"><img src="assets/dell-logo.webp" alt="" class="brand-logo-img" decoding="async"></div>
+                    <div class="brand-logo-card"><img src="assets/hp-logo.png" alt="" class="brand-logo-img" decoding="async"></div>
+                    <div class="brand-logo-card"><img src="assets/asus-logo.png" alt="" class="brand-logo-img" decoding="async"></div>
+                    <div class="brand-logo-card"><img src="assets/apple-logo.jpg" alt="" class="brand-logo-img" decoding="async"></div>
+                    <div class="brand-logo-card"><img src="assets/samsung-logo.jpg" alt="" class="brand-logo-img" decoding="async"></div>
+                    <div class="brand-logo-card"><img src="assets/dell-logo.webp" alt="" class="brand-logo-img" decoding="async"></div>
+                    <div class="brand-logo-card"><img src="assets/hp-logo.png" alt="" class="brand-logo-img" decoding="async"></div>
+                    <div class="brand-logo-card"><img src="assets/asus-logo.png" alt="" class="brand-logo-img" decoding="async"></div>
+                    <div class="brand-logo-card"><img src="assets/apple-logo.jpg" alt="" class="brand-logo-img" decoding="async"></div>
+                    <div class="brand-logo-card"><img src="assets/samsung-logo.jpg" alt="" class="brand-logo-img" decoding="async"></div>
+                    <div class="brand-logo-card"><img src="assets/dell-logo.webp" alt="" class="brand-logo-img" decoding="async"></div>
+                    <div class="brand-logo-card"><img src="assets/hp-logo.png" alt="" class="brand-logo-img" decoding="async"></div>
+                    <div class="brand-logo-card"><img src="assets/asus-logo.png" alt="" class="brand-logo-img" decoding="async"></div>
+                    <div class="brand-logo-card"><img src="assets/apple-logo.jpg" alt="" class="brand-logo-img" decoding="async"></div>
+                    <div class="brand-logo-card"><img src="assets/samsung-logo.jpg" alt="" class="brand-logo-img" decoding="async"></div>
+                    <div class="brand-logo-card"><img src="assets/dell-logo.webp" alt="" class="brand-logo-img" decoding="async"></div>
+                    <div class="brand-logo-card"><img src="assets/hp-logo.png" alt="" class="brand-logo-img" decoding="async"></div>
+                    <div class="brand-logo-card"><img src="assets/asus-logo.png" alt="" class="brand-logo-img" decoding="async"></div>
+                </div>
             </div>
         </div>
     </section>
@@ -182,7 +214,7 @@
                 <p style="color:#cbd5e1;">Fast, certified walk-in repairs for iPhones, iPads, Samsung Galaxy, MacBooks, and PC laptops while you wait.</p>
             </div>
 
-            <div class="services-grid" style="margin-top: 35px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px;">
+            <div class="services-grid tech-services-grid" style="margin-top: 35px;">
                 <div class="service-card" onclick="window.location.href='screen-repair.html'" style="cursor: pointer; background: #151f32; border: 1px solid rgba(59,130,246,0.25); border-radius: 16px; overflow: hidden;">
                     <div class="service-img-container"><img src="assets/cracked-screen.jpg" alt="Screen Repair" class="service-card-img" style="width:100%; height:180px; object-fit:cover;" loading="lazy" decoding="async"></div>
                     <div style="padding: 20px;">
