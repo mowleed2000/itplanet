@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
-    <link rel="preload" href="style.css?v=20260813_perf2" as="style">
-    <link rel="stylesheet" href="style.css?v=20260813_perf2">
+    <link rel="preload" href="style.css?v=20260813_perf3" as="style">
+    <link rel="stylesheet" href="style.css?v=20260813_perf3">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     
@@ -157,17 +157,18 @@
 
         <div class="brand-marquee-container">
             <div class="brand-marquee-track">
-                <div class="brand-logo-card"><img src="assets/apple-logo.jpg" alt="Apple" class="brand-logo-img" loading="lazy" decoding="async"></div>
-                <div class="brand-logo-card"><img src="assets/samsung-logo.jpg" alt="Samsung" class="brand-logo-img" loading="lazy" decoding="async"></div>
-                <div class="brand-logo-card"><img src="assets/dell-logo.webp" alt="Dell" class="brand-logo-img" loading="lazy" decoding="async"></div>
-                <div class="brand-logo-card"><img src="assets/hp-logo.png" alt="HP" class="brand-logo-img" loading="lazy" decoding="async"></div>
-                <div class="brand-logo-card"><img src="assets/asus-logo.png" alt="Asus" class="brand-logo-img" loading="lazy" decoding="async"></div>
-
-                <div class="brand-logo-card"><img src="assets/apple-logo.jpg" alt="Apple" class="brand-logo-img" loading="lazy" decoding="async"></div>
-                <div class="brand-logo-card"><img src="assets/samsung-logo.jpg" alt="Samsung" class="brand-logo-img" loading="lazy" decoding="async"></div>
-                <div class="brand-logo-card"><img src="assets/dell-logo.webp" alt="Dell" class="brand-logo-img" loading="lazy" decoding="async"></div>
-                <div class="brand-logo-card"><img src="assets/hp-logo.png" alt="HP" class="brand-logo-img" loading="lazy" decoding="async"></div>
-                <div class="brand-logo-card"><img src="assets/asus-logo.png" alt="Asus" class="brand-logo-img" loading="lazy" decoding="async"></div>
+                <!-- Set 1 -->
+                <div class="brand-logo-card"><img src="assets/apple-logo.jpg" alt="Apple" class="brand-logo-img" decoding="async"></div>
+                <div class="brand-logo-card"><img src="assets/samsung-logo.jpg" alt="Samsung" class="brand-logo-img" decoding="async"></div>
+                <div class="brand-logo-card"><img src="assets/dell-logo.webp" alt="Dell" class="brand-logo-img" decoding="async"></div>
+                <div class="brand-logo-card"><img src="assets/hp-logo.png" alt="HP" class="brand-logo-img" decoding="async"></div>
+                <div class="brand-logo-card"><img src="assets/asus-logo.png" alt="Asus" class="brand-logo-img" decoding="async"></div>
+                <!-- Set 2 — exact duplicate; CSS scrolls by 50% for a seamless loop -->
+                <div class="brand-logo-card"><img src="assets/apple-logo.jpg" alt="" class="brand-logo-img" decoding="async" aria-hidden="true"></div>
+                <div class="brand-logo-card"><img src="assets/samsung-logo.jpg" alt="" class="brand-logo-img" decoding="async" aria-hidden="true"></div>
+                <div class="brand-logo-card"><img src="assets/dell-logo.webp" alt="" class="brand-logo-img" decoding="async" aria-hidden="true"></div>
+                <div class="brand-logo-card"><img src="assets/hp-logo.png" alt="" class="brand-logo-img" decoding="async" aria-hidden="true"></div>
+                <div class="brand-logo-card"><img src="assets/asus-logo.png" alt="" class="brand-logo-img" decoding="async" aria-hidden="true"></div>
             </div>
         </div>
     </section>
@@ -217,6 +218,24 @@
                         <a href="water-damage.html" style="color: #60a5fa; font-weight: 700; text-decoration: none;">Data Recovery &rarr;</a>
                     </div>
                 </div>
+
+                <div class="service-card" onclick="window.location.href='call-out-services.html'" style="cursor: pointer; background: #151f32; border: 1px solid rgba(59,130,246,0.25); border-radius: 16px; overflow: hidden;">
+                    <div class="service-img-container"><img src="assets/mobile-callout-van.jpg" alt="Call-Out Repairs" class="service-card-img" style="width:100%; height:180px; object-fit:cover;" loading="lazy" decoding="async"></div>
+                    <div style="padding: 20px;">
+                        <h3 style="color:#ffffff; font-size:1.2rem; font-weight:700;">Home &amp; Office Call-Outs</h3>
+                        <p style="color:#cbd5e1; font-size:0.88rem; margin:8px 0 16px 0;">Can't come to the shop? We come to you across Shepherd's Bush &amp; West London for on-site device repairs.</p>
+                        <a href="call-out-services.html" style="color: #60a5fa; font-weight: 700; text-decoration: none;">Book a Call-Out &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="service-card" onclick="window.location.href='b2b-corporate.html'" style="cursor: pointer; background: #151f32; border: 1px solid rgba(59,130,246,0.25); border-radius: 16px; overflow: hidden;">
+                    <div class="service-img-container"><img src="assets/b2b-corporate-fleet.jpg" alt="B2B Corporate IT" class="service-card-img" style="width:100%; height:180px; object-fit:cover;" loading="lazy" decoding="async"></div>
+                    <div style="padding: 20px;">
+                        <h3 style="color:#ffffff; font-size:1.2rem; font-weight:700;">B2B Corporate IT Support</h3>
+                        <p style="color:#cbd5e1; font-size:0.88rem; margin:8px 0 16px 0;">Device fleet repairs, staff phone swaps, and priority turnaround for local businesses and offices.</p>
+                        <a href="b2b-corporate.html" style="color: #60a5fa; font-weight: 700; text-decoration: none;">Corporate Services &rarr;</a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -226,7 +245,7 @@
         <div class="container">
             <div class="section-header text-center">
                 <span class="section-tag" style="color: #60a5fa;"><i class="fa-solid fa-cloud"></i> In-Store Vapes &amp; Pouches</span>
-                <h2 style="color:#ffffff;">What We Actually Stock</h2>
+                <h2 style="color:#ffffff;">Vapes &amp; Pouches</h2>
                 <p style="color:#cbd5e1;">Current counter lines from our catalogue — Lost Mary, IVG, Hayati, Crown Bar, SKE, Maryliq &amp; Velo. Call to confirm flavours &amp; stock.</p>
             </div>
 

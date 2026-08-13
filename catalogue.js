@@ -2,6 +2,7 @@
     'use strict';
 
     var currentCategory = 'All Products';
+    var imageObserver = null;
 
     function encodeImagePath(path) {
         return path.split('/').map(function (part, i) {
@@ -27,13 +28,28 @@
         return html;
     }
 
-    function hydrateCatalogueImages() {
-        var images = document.querySelectorAll('#catalogueGrid img[data-src]');
+    function getFilteredProducts(query) {
+        if (typeof productsData === 'undefined') return [];
+        var q = (query || '').toLowerCase().trim();
+        return productsData.filter(function (product) {
+            var catMatch = currentCategory === 'All Products' || product.category === currentCategory;
+            var nameMatch = !q || (product.name || '').toLowerCase().indexOf(q) !== -1;
+            return catMatch && nameMatch;
+        });
+    }
+
+    function observeImages(grid) {
+        if (imageObserver) {
+            imageObserver.disconnect();
+            imageObserver = null;
+        }
+
+        var images = grid.querySelectorAll('img[data-src]');
         if (!images.length) return;
 
         function loadImg(img) {
             var src = img.getAttribute('data-src');
-            if (!src || img.getAttribute('src') === src) return;
+            if (!src) return;
             img.setAttribute('src', src);
             img.removeAttribute('data-src');
         }
@@ -43,31 +59,37 @@
             return;
         }
 
-        var observer = new IntersectionObserver(function (entries) {
+        imageObserver = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
                 if (!entry.isIntersecting) return;
                 loadImg(entry.target);
-                observer.unobserve(entry.target);
+                imageObserver.unobserve(entry.target);
             });
-        }, { rootMargin: '200px 0px', threshold: 0.01 });
+        }, { rootMargin: '180px 0px', threshold: 0.01 });
 
-        images.forEach(function (img) {
-            // Only observe visible cards; hidden filtered cards wait until shown
-            var card = img.closest('.catalogue-card');
-            if (card && card.style.display === 'none') return;
-            observer.observe(img);
-        });
-
-        window.__catalogueImageObserver = observer;
+        images.forEach(function (img) { imageObserver.observe(img); });
     }
 
     function renderCatalogue() {
         var grid = document.getElementById('catalogueGrid');
         if (!grid || typeof productsData === 'undefined') return;
 
+        var searchInput = document.getElementById('catalogueSearch');
+        var query = searchInput ? searchInput.value : '';
+        var list = getFilteredProducts(query);
+
+        // Cap initial "All Products" paint so entering the page stays snappy
+        var MAX_ALL = 36;
+        var truncated = false;
+        if (currentCategory === 'All Products' && !query && list.length > MAX_ALL) {
+            list = list.slice(0, MAX_ALL);
+            truncated = true;
+        }
+
         var fragment = document.createDocumentFragment();
 
-        productsData.forEach(function (product, index) {
+        list.forEach(function (product) {
+            var index = productsData.indexOf(product);
             var card = document.createElement('div');
             card.className = 'catalogue-card';
             card.setAttribute('data-category', product.category);
@@ -88,9 +110,24 @@
             fragment.appendChild(card);
         });
 
+        if (truncated) {
+            var note = document.createElement('p');
+            note.className = 'catalogue-more-note';
+            note.style.cssText = 'grid-column:1/-1;text-align:center;color:#94a3b8;margin:8px 0 0;font-size:0.92rem;';
+            note.textContent = 'Showing first ' + MAX_ALL + ' items — pick a category or search to see the rest.';
+            fragment.appendChild(note);
+        }
+
+        if (!list.length) {
+            var empty = document.createElement('p');
+            empty.style.cssText = 'grid-column:1/-1;text-align:center;color:#94a3b8;margin:24px 0;';
+            empty.textContent = 'No products match this filter.';
+            fragment.appendChild(empty);
+        }
+
         grid.innerHTML = '';
         grid.appendChild(fragment);
-        hydrateCatalogueImages();
+        observeImages(grid);
     }
 
     function selectCategory(cat, el) {
@@ -101,20 +138,11 @@
         if (el) {
             el.classList.add('active');
         }
-        filterProducts();
+        renderCatalogue();
     }
 
     function filterProducts() {
-        var searchInput = document.getElementById('catalogueSearch');
-        var query = searchInput ? searchInput.value.toLowerCase().trim() : '';
-        var cards = document.querySelectorAll('.catalogue-card');
-
-        cards.forEach(function (card) {
-            var catMatch = currentCategory === 'All Products' || card.getAttribute('data-category') === currentCategory;
-            var nameMatch = (card.getAttribute('data-name') || '').includes(query);
-            card.style.display = catMatch && nameMatch ? 'flex' : 'none';
-        });
-        hydrateCatalogueImages();
+        renderCatalogue();
     }
 
     function openFlavorModal(index) {
@@ -165,31 +193,41 @@
         }
     });
 
+    // Tear down observers when leaving the page so back-nav stays snappy
+    window.addEventListener('pagehide', function () {
+        if (imageObserver) {
+            imageObserver.disconnect();
+            imageObserver = null;
+        }
+    });
+
     document.addEventListener('DOMContentLoaded', function () {
         if (!document.getElementById('catalogueGrid')) return;
 
-        renderCatalogue();
-
         var params = new URLSearchParams(window.location.search);
         var category = params.get('category');
-        if (!category) return;
+        if (category) {
+            var targetCategory = category;
+            if (category === 'Laptops' || category === 'Tablets & Laptops') targetCategory = 'Laptops';
+            if (category === 'Vapes' || category === 'Vapes & Pod Systems') targetCategory = 'Vape Kits';
+            if (category === 'Accessories') targetCategory = 'Tech Accessories';
+            if (category === 'Smartphones') targetCategory = 'Smartphones';
+            if (category === 'Nicotine Pouches') targetCategory = 'Nicotine Pouches';
 
-        var targetCategory = category;
-        if (category === 'Laptops' || category === 'Tablets & Laptops') targetCategory = 'Laptops';
-        if (category === 'Vapes' || category === 'Vapes & Pod Systems') targetCategory = 'Vape Kits';
-        if (category === 'Accessories') targetCategory = 'Tech Accessories';
-        if (category === 'Smartphones') targetCategory = 'Smartphones';
+            var foundItem = null;
+            document.querySelectorAll('.sidebar-nav-item').forEach(function (item) {
+                var label = (item.textContent || '').replace(/\s+/g, ' ').trim();
+                if (label.indexOf(targetCategory) !== -1) {
+                    foundItem = item;
+                }
+            });
 
-        var foundItem = null;
-        document.querySelectorAll('.sidebar-nav-item').forEach(function (item) {
-            var label = (item.textContent || '').replace(/\s+/g, ' ').trim();
-            if (label.indexOf(targetCategory) !== -1) {
-                foundItem = item;
+            if (foundItem) {
+                selectCategory(targetCategory, foundItem);
+                return;
             }
-        });
-
-        if (foundItem) {
-            selectCategory(targetCategory, foundItem);
         }
+
+        renderCatalogue();
     });
 })();

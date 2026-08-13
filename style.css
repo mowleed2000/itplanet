@@ -1073,7 +1073,8 @@ body {
     display: flex !important;
     gap: 24px !important;
     width: max-content !important;
-    animation: marqueeScroll 22s linear infinite !important;
+    will-change: transform;
+    animation: marqueeScroll 28s linear infinite !important;
 }
 
 .brand-marquee-track:hover {
@@ -1089,11 +1090,14 @@ body {
     background: #ffffff !important;
     border-radius: 14px !important;
     padding: 10px 24px !important;
+    flex: 0 0 auto !important;
+    min-width: 160px !important;
+    min-height: 70px !important;
+    height: 70px !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    height: 70px !important;
-    min-width: 160px !important;
+    box-sizing: border-box !important;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
     border: 1px solid #94a3b8 !important;
     transition: transform 0.2s ease !important;
