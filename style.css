@@ -85,8 +85,7 @@ body {
 
 /* Navbar */
 .navbar {
-    background: rgba(11, 17, 32, 0.96);
-    backdrop-filter: blur(16px);
+    background: rgba(11, 17, 32, 0.98);
     border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
@@ -1090,7 +1089,6 @@ body {
 .brand-marquee-track {
     display: flex !important;
     width: max-content !important;
-    will-change: transform;
     animation: marqueeScroll 45s linear infinite !important;
 }
 
@@ -1889,7 +1887,7 @@ p, .section-header p, body {
 #vapes-showcase,
 .footer {
     content-visibility: auto;
-    contain-intrinsic-size: 1px 640px;
+    contain-intrinsic-size: 1px 480px;
 }
 @media (prefers-reduced-motion: reduce) {
     .brand-marquee-track {

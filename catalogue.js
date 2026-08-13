@@ -65,7 +65,7 @@
                 loadImg(entry.target);
                 imageObserver.unobserve(entry.target);
             });
-        }, { rootMargin: '180px 0px', threshold: 0.01 });
+        }, { rootMargin: '100px 0px', threshold: 0.01 });
 
         images.forEach(function (img) { imageObserver.observe(img); });
     }
@@ -87,9 +87,16 @@
         }
 
         var fragment = document.createDocumentFragment();
+        // O(1) index lookup (avoid productsData.indexOf inside the loop)
+        var indexMap = {};
+        for (var i = 0; i < productsData.length; i++) {
+            indexMap[productsData[i].name + '|' + productsData[i].category + '|' + productsData[i].image] = i;
+        }
 
         list.forEach(function (product) {
-            var index = productsData.indexOf(product);
+            var key = product.name + '|' + product.category + '|' + product.image;
+            var index = indexMap[key];
+            if (typeof index === 'undefined') index = productsData.indexOf(product);
             var card = document.createElement('div');
             card.className = 'catalogue-card';
             card.setAttribute('data-category', product.category);
@@ -98,7 +105,7 @@
             card.innerHTML =
                 '<div class="catalogue-card-image">' +
                     '<span class="category-tag-badge">' + product.category + '</span>' +
-                    '<img data-src="' + encodeImagePath(product.image) + '" alt="' + product.name.replace(/"/g, '&quot;') + '" loading="lazy" decoding="async">' +
+                    '<img data-src="' + encodeImagePath(product.image) + '" alt="' + product.name.replace(/"/g, '&quot;') + '" width="400" height="400" loading="lazy" decoding="async">' +
                 '</div>' +
                 '<div class="catalogue-card-content">' +
                     '<h3>' + product.name + '</h3>' +
@@ -204,30 +211,37 @@
     document.addEventListener('DOMContentLoaded', function () {
         if (!document.getElementById('catalogueGrid')) return;
 
-        var params = new URLSearchParams(window.location.search);
-        var category = params.get('category');
-        if (category) {
-            var targetCategory = category;
-            if (category === 'Laptops' || category === 'Tablets & Laptops') targetCategory = 'Laptops';
-            if (category === 'Vapes' || category === 'Vapes & Pod Systems') targetCategory = 'Vape Kits';
-            if (category === 'Accessories') targetCategory = 'Tech Accessories';
-            if (category === 'Smartphones') targetCategory = 'Smartphones';
-            if (category === 'Nicotine Pouches') targetCategory = 'Nicotine Pouches';
+        function boot() {
+            var params = new URLSearchParams(window.location.search);
+            var category = params.get('category');
+            if (category) {
+                var targetCategory = category;
+                if (category === 'Laptops' || category === 'Tablets & Laptops') targetCategory = 'Laptops';
+                if (category === 'Vapes' || category === 'Vapes & Pod Systems') targetCategory = 'Vape Kits';
+                if (category === 'Accessories') targetCategory = 'Tech Accessories';
+                if (category === 'Smartphones') targetCategory = 'Smartphones';
+                if (category === 'Nicotine Pouches') targetCategory = 'Nicotine Pouches';
 
-            var foundItem = null;
-            document.querySelectorAll('.sidebar-nav-item').forEach(function (item) {
-                var label = (item.textContent || '').replace(/\s+/g, ' ').trim();
-                if (label.indexOf(targetCategory) !== -1) {
-                    foundItem = item;
+                var foundItem = null;
+                document.querySelectorAll('.sidebar-nav-item').forEach(function (item) {
+                    var label = (item.textContent || '').replace(/\s+/g, ' ').trim();
+                    if (label.indexOf(targetCategory) !== -1) {
+                        foundItem = item;
+                    }
+                });
+
+                if (foundItem) {
+                    selectCategory(targetCategory, foundItem);
+                    return;
                 }
-            });
-
-            if (foundItem) {
-                selectCategory(targetCategory, foundItem);
-                return;
             }
+
+            renderCatalogue();
         }
 
-        renderCatalogue();
+        // Yield one frame so the catalogue chrome paints before card work
+        window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(boot);
+        });
     });
 })();
