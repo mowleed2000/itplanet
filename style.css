@@ -1849,3 +1849,21 @@ p, .section-header p, body {
     h1 { font-size: 1.75rem !important; h2 { font-size: 1.4rem !important; } }
     .btn { width: 100% !important; justify-content: center !important; }
 }
+
+
+/* ==========================================================================
+   CAREFUL PERF HELPERS (lightweight; avoid layout breakage)
+   ========================================================================== */
+#reviews,
+#refurbished-devices,
+#vapes-showcase,
+.footer {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 640px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .brand-marquee-track {
+        animation: none !important;
+        transform: none !important;
+    }
+}
