@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
-    <link rel="preload" href="style.css?v=20260813_catalogue" as="style">
-    <link rel="stylesheet" href="style.css?v=20260813_catalogue">
+    <link rel="preload" href="style.css?v=20260813_navy" as="style">
+    <link rel="stylesheet" href="style.css?v=20260813_navy">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     
@@ -25,7 +25,7 @@
         <div class="container top-bar-content">
             <div class="top-contact-item"><i class="fa-solid fa-location-dot"></i> 134 Uxbridge Rd, London W12 8AA</div>
             <div class="top-contact-item"><i class="fa-brands fa-whatsapp" style="color: #25d366;"></i> WhatsApp: <a href="https://wa.me/447300660016" target="_blank">07300660016</a></div>
-            <div class="top-contact-item"><i class="fa-solid fa-envelope" style="color: #10b981;"></i> Email: <a href="mailto:miawandghani@gmail.com">miawandghani@gmail.com</a></div>
+            <div class="top-contact-item"><i class="fa-solid fa-envelope" style="color: #3b82f6;"></i> Email: <a href="mailto:miawandghani@gmail.com">miawandghani@gmail.com</a></div>
         </div>
     </div>
 
@@ -68,7 +68,7 @@
                 <li><a href="contact.html">Contact Us</a></li>
             </ul>
             <div class="nav-ctas">
-                <a href="tel:02087439142" class="nav-cta-btn" style="background: #059669; color: #ffffff; padding: 8px 16px; border-radius: 99px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;"><i class="fa-solid fa-phone"></i> Call Shop</a>
+                <a href="tel:02087439142" class="nav-cta-btn" style="background: #2563eb; color: #ffffff; padding: 8px 16px; border-radius: 99px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;"><i class="fa-solid fa-phone"></i> Call Shop</a>
                 <a href="https://wa.me/447300660016" target="_blank" class="nav-whatsapp-btn" style="background: #25d366; color: #ffffff; padding: 8px 16px; border-radius: 99px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
             </div>
             <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
@@ -94,15 +94,15 @@
                 <ul class="sidebar-nav-list">
                     <li class="sidebar-nav-item active" onclick="selectCategory('All Products', this)">
                         <span><i class="fa-solid fa-layer-group"></i> All Products</span>
-                        <span class="item-count-pill">143</span>
+                        <span class="item-count-pill">137</span>
                     </li>
                     <li class="sidebar-nav-item " onclick="selectCategory('Smartphones', this)">
                         <span><i class="fa-solid fa-mobile-screen"></i> Smartphones</span>
-                        <span class="item-count-pill">26</span>
+                        <span class="item-count-pill">21</span>
                     </li>
                     <li class="sidebar-nav-item " onclick="selectCategory('Tablets', this)">
                         <span><i class="fa-solid fa-tablet-screen-button"></i> Tablets</span>
-                        <span class="item-count-pill">14</span>
+                        <span class="item-count-pill">13</span>
                     </li>
                     <li class="sidebar-nav-item " onclick="selectCategory('Laptops', this)">
                         <span><i class="fa-solid fa-laptop"></i> Laptops</span>
@@ -144,17 +144,24 @@
                 <input type="text" id="catalogueSearch" class="search-bar-input" placeholder="🔍 Search products by name, brand, specifications, or flavours..." onkeyup="filterProducts()">
                 
                 <div class="catalogue-products-grid" id="catalogueGrid">
-                    <!-- Products rendered by catalogue.js?v=20260813"flavor-modal-overlay" id="flavorModal">
+                    <!-- Products rendered by catalogue.js from catalogue-data.js -->
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- Flavor Modal -->
+    <div class="flavor-modal-overlay" id="flavorModal">
         <div class="flavor-modal-box">
             <button class="flavor-modal-close" onclick="closeFlavorModal()">✕</button>
             <div style="height: 180px; background: #fff; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; padding: 12px;">
-                <img id="modalImg" src="" style="max-height: 150px; max-width: 90%; object-fit: contain;">
+                <img id="modalImg" src="" alt="" style="max-height: 150px; max-width: 90%; object-fit: contain;">
             </div>
             <span class="category-tag-badge" id="modalCat" style="position: static; display: inline-block; margin-bottom: 8px;"></span>
             <h3 id="modalTitle" style="color: #fff; margin: 0 0 12px 0; font-size: 1.25rem;"></h3>
             <h4 style="color: #cbd5e1; margin: 0 0 10px 0; font-size: 0.9rem;">Available In-Store Flavors:</h4>
             <div id="modalChips" style="margin-bottom: 20px;"></div>
-            <div style="background: rgba(16,185,129,0.15); color: #34d399; padding: 12px; border-radius: 10px; text-align: center; font-weight: 700; font-size: 0.88rem;">
+            <div style="background: rgba(59,130,246,0.15); color: #60a5fa; padding: 12px; border-radius: 10px; text-align: center; font-weight: 700; font-size: 0.88rem;">
                 <i class="fa-solid fa-store"></i> In Stock Now at 134 Uxbridge Rd
             </div>
         </div>
@@ -162,42 +169,42 @@
 
 
     <!-- Footer -->
-    <footer class="footer" style="background: #010c09; border-top: 1px solid rgba(16, 185, 129, 0.2); padding: 50px 0 20px;">
+    <footer class="footer" style="background: #0a0f1a; border-top: 1px solid rgba(59, 130, 246, 0.2); padding: 50px 0 20px;">
         <div class="container">
             <div class="footer-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-bottom: 40px;">
                 <div class="footer-col">
                     <h3 style="color: #ffffff; font-size: 1.2rem; font-weight: 800; margin-bottom: 16px;">IT PLANET</h3>
-                    <p style="color: #a7f3d0; font-size: 0.88rem; line-height: 1.6; margin-bottom: 16px;">Serving Shepherd's Bush & West London with authentic vapes, premium tech repairs, and 30-minute express device fixes.</p>
-                    <p style="color: #34d399; font-weight: 700; font-size: 0.9rem;"><i class="fa-solid fa-location-dot"></i> 134 Uxbridge Rd, London W12 8AA</p>
+                    <p style="color: #94a3b8; font-size: 0.88rem; line-height: 1.6; margin-bottom: 16px;">Serving Shepherd's Bush & West London with authentic vapes, premium tech repairs, and 30-minute express device fixes.</p>
+                    <p style="color: #60a5fa; font-weight: 700; font-size: 0.9rem;"><i class="fa-solid fa-location-dot"></i> 134 Uxbridge Rd, London W12 8AA</p>
                 </div>
                 <div class="footer-col">
-                    <h4 style="color: #34d399; font-size: 1rem; font-weight: 700; margin-bottom: 16px;">Phone Repairs</h4>
+                    <h4 style="color: #60a5fa; font-size: 1rem; font-weight: 700; margin-bottom: 16px;">Phone Repairs</h4>
                     <ul style="list-style: none; padding: 0; margin: 0;">
-                        <li style="margin-bottom: 8px;"><a href="screen-repair.html" style="color: #a7f3d0; text-decoration: none; font-size: 0.88rem;">Screen Replacement</a></li>
-                        <li style="margin-bottom: 8px;"><a href="battery-replacement.html" style="color: #a7f3d0; text-decoration: none; font-size: 0.88rem;">Battery Replacement</a></li>
-                        <li style="margin-bottom: 8px;"><a href="charging-port.html" style="color: #a7f3d0; text-decoration: none; font-size: 0.88rem;">Charging Port Fix</a></li>
-                        <li style="margin-bottom: 8px;"><a href="water-damage.html" style="color: #a7f3d0; text-decoration: none; font-size: 0.88rem;">Water Damage Recovery</a></li>
-                        <li style="margin-bottom: 8px;"><a href="phone-unlocking.html" style="color: #a7f3d0; text-decoration: none; font-size: 0.88rem;">Phone Unlocking</a></li>
+                        <li style="margin-bottom: 8px;"><a href="screen-repair.html" style="color: #94a3b8; text-decoration: none; font-size: 0.88rem;">Screen Replacement</a></li>
+                        <li style="margin-bottom: 8px;"><a href="battery-replacement.html" style="color: #94a3b8; text-decoration: none; font-size: 0.88rem;">Battery Replacement</a></li>
+                        <li style="margin-bottom: 8px;"><a href="charging-port.html" style="color: #94a3b8; text-decoration: none; font-size: 0.88rem;">Charging Port Fix</a></li>
+                        <li style="margin-bottom: 8px;"><a href="water-damage.html" style="color: #94a3b8; text-decoration: none; font-size: 0.88rem;">Water Damage Recovery</a></li>
+                        <li style="margin-bottom: 8px;"><a href="phone-unlocking.html" style="color: #94a3b8; text-decoration: none; font-size: 0.88rem;">Phone Unlocking</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h4 style="color: #34d399; font-size: 1rem; font-weight: 700; margin-bottom: 16px;">Laptop & Tech Repairs</h4>
+                    <h4 style="color: #60a5fa; font-size: 1rem; font-weight: 700; margin-bottom: 16px;">Laptop & Tech Repairs</h4>
                     <ul style="list-style: none; padding: 0; margin: 0;">
-                        <li style="margin-bottom: 8px;"><a href="laptopscreen.html" style="color: #a7f3d0; text-decoration: none; font-size: 0.88rem;">Laptop Screen Repair</a></li>
-                        <li style="margin-bottom: 8px;"><a href="ramstorage.html" style="color: #a7f3d0; text-decoration: none; font-size: 0.88rem;">RAM & SSD Upgrade</a></li>
-                        <li style="margin-bottom: 8px;"><a href="datarecovery.html" style="color: #a7f3d0; text-decoration: none; font-size: 0.88rem;">Data Recovery</a></li>
-                        <li style="margin-bottom: 8px;"><a href="liquidspill.html" style="color: #a7f3d0; text-decoration: none; font-size: 0.88rem;">Liquid Spill Fix</a></li>
-                        <li style="margin-bottom: 8px;"><a href="virusmalware.html" style="color: #a7f3d0; text-decoration: none; font-size: 0.88rem;">Virus & Malware Removal</a></li>
+                        <li style="margin-bottom: 8px;"><a href="laptopscreen.html" style="color: #94a3b8; text-decoration: none; font-size: 0.88rem;">Laptop Screen Repair</a></li>
+                        <li style="margin-bottom: 8px;"><a href="ramstorage.html" style="color: #94a3b8; text-decoration: none; font-size: 0.88rem;">RAM & SSD Upgrade</a></li>
+                        <li style="margin-bottom: 8px;"><a href="datarecovery.html" style="color: #94a3b8; text-decoration: none; font-size: 0.88rem;">Data Recovery</a></li>
+                        <li style="margin-bottom: 8px;"><a href="liquidspill.html" style="color: #94a3b8; text-decoration: none; font-size: 0.88rem;">Liquid Spill Fix</a></li>
+                        <li style="margin-bottom: 8px;"><a href="virusmalware.html" style="color: #94a3b8; text-decoration: none; font-size: 0.88rem;">Virus & Malware Removal</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h4 style="color: #34d399; font-size: 1rem; font-weight: 700; margin-bottom: 16px;">Contact Store</h4>
-                    <p style="color: #a7f3d0; font-size: 0.88rem; margin-bottom: 8px;"><i class="fa-solid fa-phone" style="color: #10b981;"></i> Call: <a href="tel:02087439142" style="color: #ffffff; font-weight: 700;">020 8743 9142</a></p>
-                    <p style="color: #a7f3d0; font-size: 0.88rem; margin-bottom: 16px;"><i class="fa-brands fa-whatsapp" style="color: #25d366;"></i> WhatsApp: <a href="https://wa.me/447300660016" target="_blank" style="color: #ffffff; font-weight: 700;">020 8743 9142</a></p>
-                    <p style="color: #a7f3d0; font-size: 0.82rem; line-height: 1.5;">Mon - Thu: 9:00 AM - 8:00 PM<br>Fri - Sat: 9:00 AM - 8:30 PM<br>Sun: 10:00 AM - 7:30 PM</p>
+                    <h4 style="color: #60a5fa; font-size: 1rem; font-weight: 700; margin-bottom: 16px;">Contact Store</h4>
+                    <p style="color: #94a3b8; font-size: 0.88rem; margin-bottom: 8px;"><i class="fa-solid fa-phone" style="color: #3b82f6;"></i> Call: <a href="tel:02087439142" style="color: #ffffff; font-weight: 700;">020 8743 9142</a></p>
+                    <p style="color: #94a3b8; font-size: 0.88rem; margin-bottom: 16px;"><i class="fa-brands fa-whatsapp" style="color: #25d366;"></i> WhatsApp: <a href="https://wa.me/447300660016" target="_blank" style="color: #ffffff; font-weight: 700;">07300660016</a></p>
+                    <p style="color: #94a3b8; font-size: 0.82rem; line-height: 1.5;">Open 7 days · 10:00 AM – 10:00 PM</p>
                 </div>
             </div>
-            <div style="text-align: center; border-top: 1px solid rgba(16,185,129,0.15); padding-top: 20px; color: #64748b; font-size: 0.8rem;">
+            <div style="text-align: center; border-top: 1px solid rgba(59,130,246,0.15); padding-top: 20px; color: #64748b; font-size: 0.8rem;">
                 © 2026 IT Planet. All Rights Reserved. West London Tech Specialist & Vape Hub Shop.
             </div>
         </div>
@@ -208,7 +215,7 @@
         <i class="fa-brands fa-whatsapp"></i>
     </a>
     <script src="nav.js" defer></script>
-    <script src="catalogue-data.js?v=20260813" defer></script>
-    <script src="catalogue.js?v=20260813" defer></script>
+    <script src="catalogue-data.js?v=20260813b" defer></script>
+    <script src="catalogue.js?v=20260813b" defer></script>
 </body>
 </html>
