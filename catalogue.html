@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Product & Tech Catalogue | IT Planet</title>
-    <meta name="description" content="Filter by category or search our live in-store stock of smartphones, tablets, vapes, nicotine pouches, and accessories.">
+    <meta name="description" content="Browse live in-store stock — smartphones, tablets, laptops, vapes, nicotine pouches, and accessories. Call for price & availability.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
-    <link rel="preload" href="style.css?v=20260812_v4" as="style">
-    <link rel="stylesheet" href="style.css?v=20260812_v4">
+    <link rel="preload" href="style.css?v=20260813_catalogue" as="style">
+    <link rel="stylesheet" href="style.css?v=20260813_catalogue">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     
@@ -81,7 +81,7 @@
     <section class="catalogue-page-banner">
         <span class="catalogue-badge">IN-STORE INVENTORY</span>
         <h2>Product & Tech Catalogue</h2>
-        <p>Filter by category or search our live in-store stock of smartphones, tablets, vapes, nicotine pouches, and accessories.</p>
+        <p>Browse live in-store stock — smartphones, tablets, laptops, vapes, nicotine pouches, and accessories. Call for price & availability.</p>
     </section>
 
     <!-- Main Section with Left Sidebar & Products Grid -->
@@ -94,59 +94,47 @@
                 <ul class="sidebar-nav-list">
                     <li class="sidebar-nav-item active" onclick="selectCategory('All Products', this)">
                         <span><i class="fa-solid fa-layer-group"></i> All Products</span>
-                        <span class="item-count-pill">155</span>
+                        <span class="item-count-pill">143</span>
                     </li>
                     <li class="sidebar-nav-item " onclick="selectCategory('Smartphones', this)">
                         <span><i class="fa-solid fa-mobile-screen"></i> Smartphones</span>
-                        <span class="item-count-pill">23</span>
+                        <span class="item-count-pill">26</span>
                     </li>
                     <li class="sidebar-nav-item " onclick="selectCategory('Tablets', this)">
                         <span><i class="fa-solid fa-tablet-screen-button"></i> Tablets</span>
-                        <span class="item-count-pill">3</span>
+                        <span class="item-count-pill">14</span>
                     </li>
                     <li class="sidebar-nav-item " onclick="selectCategory('Laptops', this)">
                         <span><i class="fa-solid fa-laptop"></i> Laptops</span>
-                        <span class="item-count-pill">13</span>
+                        <span class="item-count-pill">24</span>
                     </li>
                     <li class="sidebar-nav-item " onclick="selectCategory('Gaming', this)">
                         <span><i class="fa-solid fa-gamepad"></i> Gaming</span>
-                        <span class="item-count-pill">3</span>
+                        <span class="item-count-pill">4</span>
                     </li>
                     <li class="sidebar-nav-item " onclick="selectCategory('Vape Kits', this)">
                         <span><i class="fa-solid fa-wind"></i> Vape Kits</span>
-                        <span class="item-count-pill">26</span>
+                        <span class="item-count-pill">15</span>
                     </li>
                     <li class="sidebar-nav-item " onclick="selectCategory('Vape Refills', this)">
                         <span><i class="fa-solid fa-bottle-droplet"></i> Vape Refills</span>
-                        <span class="item-count-pill">12</span>
+                        <span class="item-count-pill">4</span>
                     </li>
                     <li class="sidebar-nav-item " onclick="selectCategory('E-Liquids', this)">
                         <span><i class="fa-solid fa-droplet"></i> E-Liquids</span>
-                        <span class="item-count-pill">16</span>
+                        <span class="item-count-pill">1</span>
                     </li>
                     <li class="sidebar-nav-item " onclick="selectCategory('Nicotine Pouches', this)">
                         <span><i class="fa-solid fa-box"></i> Nicotine Pouches</span>
-                        <span class="item-count-pill">5</span>
+                        <span class="item-count-pill">1</span>
                     </li>
                     <li class="sidebar-nav-item " onclick="selectCategory('Tech Accessories', this)">
                         <span><i class="fa-solid fa-headphones"></i> Tech Accessories</span>
-                        <span class="item-count-pill">31</span>
+                        <span class="item-count-pill">52</span>
                     </li>
                     <li class="sidebar-nav-item " onclick="selectCategory('Protection & Cases', this)">
                         <span><i class="fa-solid fa-shield-halved"></i> Protection & Cases</span>
-                        <span class="item-count-pill">8</span>
-                    </li>
-                    <li class="sidebar-nav-item " onclick="selectCategory('Counter Accessories', this)">
-                        <span><i class="fa-solid fa-store"></i> Counter Accessories</span>
-                        <span class="item-count-pill">7</span>
-                    </li>
-                    <li class="sidebar-nav-item " onclick="selectCategory('SIM Cards', this)">
-                        <span><i class="fa-solid fa-sim-card"></i> SIM Cards</span>
-                        <span class="item-count-pill">5</span>
-                    </li>
-                    <li class="sidebar-nav-item " onclick="selectCategory('Drinks', this)">
-                        <span><i class="fa-solid fa-mug-hot"></i> Drinks</span>
-                        <span class="item-count-pill">3</span>
+                        <span class="item-count-pill">2</span>
                     </li>
                 </ul>
             </aside>
@@ -156,14 +144,7 @@
                 <input type="text" id="catalogueSearch" class="search-bar-input" placeholder="🔍 Search products by name, brand, specifications, or flavours..." onkeyup="filterProducts()">
                 
                 <div class="catalogue-products-grid" id="catalogueGrid">
-                    <!-- Products rendered by catalogue.js from catalogue-data.js -->
-                </div>
-            </main>
-        </div>
-    </section>
-
-    <!-- Flavor Modal -->
-    <div class="flavor-modal-overlay" id="flavorModal">
+                    <!-- Products rendered by catalogue.js?v=20260813"flavor-modal-overlay" id="flavorModal">
         <div class="flavor-modal-box">
             <button class="flavor-modal-close" onclick="closeFlavorModal()">✕</button>
             <div style="height: 180px; background: #fff; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; padding: 12px;">
@@ -227,7 +208,7 @@
         <i class="fa-brands fa-whatsapp"></i>
     </a>
     <script src="nav.js" defer></script>
-    <script src="catalogue-data.js" defer></script>
-    <script src="catalogue.js" defer></script>
+    <script src="catalogue-data.js?v=20260813" defer></script>
+    <script src="catalogue.js?v=20260813" defer></script>
 </body>
 </html>

@@ -10,23 +10,21 @@
     }
 
     function buildProductSummary(product) {
-        if (product.action_type === 'call') {
-            return 'Unlocked, Verified Specs, Physical Stock at 134 Uxbridge Rd, London W12 8AA';
-        }
         if (product.flavors && product.flavors.length) {
             return 'Available Flavors: ' + product.flavors.slice(0, 3).join(', ');
         }
-        return 'In Stock & Ready for In-Store Pickup';
+        if (product.variants && product.variants.length) {
+            return product.variants.slice(0, 3).join(' • ');
+        }
+        return 'Call store for price & stock at 134 Uxbridge Rd, London W12 8AA';
     }
 
     function buildActionHtml(product, index) {
-        if (product.action_type === 'call') {
-            return '<a href="tel:02087439142" class="btn-call-shop"><i class="fa-solid fa-phone"></i> CALL STORE FOR PRICE & STOCK</a>';
-        }
+        var html = '<a href="tel:02087439142" class="btn-call-shop"><i class="fa-solid fa-phone"></i> CALL STORE FOR PRICE & STOCK</a>';
         if (product.flavors && product.flavors.length) {
-            return '<button type="button" onclick="openFlavorModal(' + index + ')" class="btn-view-flavors"><i class="fa-solid fa-eye"></i> VIEW AVAILABLE FLAVORS</button>';
+            html += '<button type="button" onclick="openFlavorModal(' + index + ')" class="btn-view-flavors"><i class="fa-solid fa-eye"></i> VIEW AVAILABLE FLAVORS</button>';
         }
-        return '';
+        return html;
     }
 
     function renderCatalogue() {
@@ -141,12 +139,15 @@
         if (!category) return;
 
         var targetCategory = category;
-        if (category === 'Laptops') targetCategory = 'Tablets & Laptops';
-        if (category === 'Vapes') targetCategory = 'Vapes & Pod Systems';
+        if (category === 'Laptops' || category === 'Tablets & Laptops') targetCategory = 'Laptops';
+        if (category === 'Vapes' || category === 'Vapes & Pod Systems') targetCategory = 'Vape Kits';
+        if (category === 'Accessories') targetCategory = 'Tech Accessories';
+        if (category === 'Smartphones') targetCategory = 'Smartphones';
 
         var foundItem = null;
         document.querySelectorAll('.sidebar-nav-item').forEach(function (item) {
-            if (item.textContent.trim().indexOf(targetCategory) !== -1) {
+            var label = (item.textContent || '').replace(/\s+/g, ' ').trim();
+            if (label.indexOf(targetCategory) !== -1) {
                 foundItem = item;
             }
         });
