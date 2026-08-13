@@ -1846,7 +1846,8 @@ p, .section-header p, body {
 }
 
 @media (max-width: 480px) {
-    h1 { font-size: 1.75rem !important; h2 { font-size: 1.4rem !important; } }
+    h1 { font-size: 1.75rem !important; }
+    h2 { font-size: 1.4rem !important; }
     .btn { width: 100% !important; justify-content: center !important; }
 }
 
